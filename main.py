@@ -3,10 +3,7 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-@app.route('/')
-def index():
-    
-    news_items = {
+news_items = {
     1: {'id': 1, 
         'title': 'COVID-19 update', 
         'body': 'This is a news on COVID-19'},
@@ -18,9 +15,11 @@ def index():
         'body':'Python 4 will be out soon.... this is FAKE'},
     }
 
+@app.route('/')
+def index():
+
     name = "Run"
     time = datetime.now()
-
 
     return render_template('index.html', 
                            name=name, 
